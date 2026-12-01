@@ -1,14 +1,14 @@
 # Student Management System
 
-A console-based Student Management System built with Java, JDBC, MySQL, and Maven. This project demonstrates database connectivity and CRUD operations for managing student records.
+A console-based Student Management System built using **Java, JDBC, MySQL, and Maven**. This project demonstrates database connectivity, object-oriented programming, and CRUD operations for managing student records.
 
 ## Features
 
 - Add new student records
-- View student records
-- Update student details
+- View all student records
+- Update existing student details
 - Delete student records
-- Store and retrieve data using MySQL
+- Store and retrieve student data using MySQL
 - Separate database access and application logic
 
 ## Technologies Used
@@ -25,12 +25,12 @@ Student-Management-System/
 ├── src/
 │   └── main/
 │       └── java/
-│           ├── Student.java
-│           ├── StudentDAO.java
 │           └── org/
 │               └── example/
 │                   ├── DBConnection.java
 │                   ├── Main.java
+│                   ├── Student.java
+│                   ├── StudentDAO.java
 │                   └── StudentService.java
 ├── pom.xml
 └── README.md
@@ -40,23 +40,26 @@ Student-Management-System/
 
 - JDK
 - MySQL Server
-- Maven, or the included Maven Wrapper
+- Apache Maven
+- IntelliJ IDEA (recommended)
 
 ## Database Setup
 
-1. Create the database in MySQL:
+1. Start your MySQL Server.
+
+2. Create the database:
 
    ```sql
    CREATE DATABASE student_management;
    ```
 
-2. Configure the database connection in `DBConnection.java`. The default connection URL is:
+3. The application uses the following database connection URL:
 
    ```text
    jdbc:mysql://localhost:3306/student_management
    ```
 
-3. Set the `DB_PASSWORD` environment variable to your MySQL password.
+4. Set the `DB_PASSWORD` environment variable to your MySQL password.
 
    **Windows PowerShell:**
 
@@ -64,20 +67,41 @@ Student-Management-System/
    $env:DB_PASSWORD = "your_mysql_password"
    ```
 
-   Replace the placeholder with your actual password. Never commit database credentials to GitHub.
+   Replace the placeholder with your actual MySQL password. This setting applies to the current PowerShell session.
 
-4. Ensure the MySQL JDBC driver dependency is configured in `pom.xml`.
+   **Important:** Never commit database credentials or passwords to GitHub.
+
+5. Ensure MySQL Connector/J is configured as a dependency in `pom.xml`.
 
 ## How to Run
 
-1. Clone this repository.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/MD-ASIF-09/Student-Management-System.git
+   ```
+
 2. Open the project in IntelliJ IDEA.
-3. Create the database and configure your database credentials.
-4. Run `Main.java`.
 
-## Learning Goals
+3. Configure the MySQL database using the steps above.
 
-This project demonstrates Java classes and objects, JDBC connectivity, SQL operations, Maven dependency management, and separation of application responsibilities.
+4. Set the `DB_PASSWORD` environment variable in the environment used to run the application.
+
+5. Reload the Maven project and allow dependencies to download.
+
+6. Run `Main.java`.
+
+## Learning Outcomes
+
+This project demonstrates:
+
+- Java classes and objects
+- Object-oriented programming concepts
+- JDBC database connectivity
+- SQL CRUD operations
+- PreparedStatement for executing SQL queries
+- Maven dependency management
+- Separation of application logic and database access
 
 ## Author
 
